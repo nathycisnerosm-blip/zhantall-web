@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "page-background", "name": "Fondo de página", "color": "#FAF7F2" },
+				{ "slug": "page-text", "name": "Texto de página", "color": "#1E1611" },
+				{ "slug": "base", "name": "Base", "color": "#FAF7F2" },
+				{ "slug": "surface", "name": "Superficie", "color": "#FFFFFF" },
+				{ "slug": "surface-alt", "name": "Superficie alterna", "color": "#EFE8DE" },
+				{ "slug": "color1", "name": "Arena (fondos de sección)", "color": "#EFE8DE" },
+				{ "slug": "color2", "name": "Espresso (fondos oscuros)", "color": "#17110D" },
+				{ "slug": "color3", "name": "Caramelo (botones)", "color": "#8A5A2B" },
+				{ "slug": "primary", "name": "Caramelo", "color": "#8A5A2B" },
+				{ "slug": "primary-soft", "name": "Caramelo suave", "color": "#CAB49F" },
+				{ "slug": "secondary", "name": "Chocolate", "color": "#3A2612" },
+				{ "slug": "accent", "name": "Bronce", "color": "#B08156" },
+				{ "slug": "accent-soft", "name": "Bronce suave", "color": "#D9C6B1" },
+				{ "slug": "contrast", "name": "Tinta", "color": "#1E1611" },
+				{ "slug": "ink", "name": "Tinta", "color": "#1E1611" },
+				{ "slug": "ink-soft", "name": "Tinta suave", "color": "#7A6E64" },
+				{ "slug": "ink-inverse", "name": "Tinta inversa", "color": "#FFFFFF" },
+				{ "slug": "light", "name": "Claro", "color": "#FFFFFF" },
+				{ "slug": "dark", "name": "Oscuro", "color": "#17110D" },
+				{ "slug": "grey", "name": "Gris (bordes)", "color": "#C9C0B6" },
+				{ "slug": "header-background", "name": "Fondo del encabezado", "color": "#FAF7F2" },
+				{ "slug": "header-text", "name": "Texto del encabezado", "color": "#1E1611" },
+				{ "slug": "button-text", "name": "Texto de botón", "color": "#FFFFFF" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Inter Tight",
+					"slug": "inter-tight",
+					"fontFamily": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Inter Tight", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter-tight-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Inter Tight", "fontStyle": "normal", "fontWeight": "500", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter-tight-latin-500-normal.woff2" ] },
+						{ "fontFamily": "Inter Tight", "fontStyle": "normal", "fontWeight": "600", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter-tight-latin-600-normal.woff2" ] }
+					]
+				},
+				{
+					"name": "DM Mono",
+					"slug": "dm-mono",
+					"fontFamily": "\"DM Mono\", ui-monospace, Menlo, monospace",
+					"fontFace": [
+						{ "fontFamily": "DM Mono", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/dm-mono-latin-400-normal.woff2" ] },
+						{ "fontFamily": "DM Mono", "fontStyle": "normal", "fontWeight": "500", "fontDisplay": "swap", "src": [ "file:./assets/fonts/dm-mono-latin-500-normal.woff2" ] }
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|page-background",
+			"text": "var:preset|color|page-text"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|inter-tight",
+			"lineHeight": "1.55"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|inter-tight",
+					"fontWeight": "500",
+					"letterSpacing": "-0.03em",
+					"lineHeight": "1.05"
+				}
+			},
+			"link": {
+				"color": { "text": "var:preset|color|contrast" }
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|contrast",
+					"text": "var:preset|color|light"
+				},
+				"border": { "radius": "999px", "width": "1px", "color": "transparent" },
+				"typography": {
+					"fontFamily": "var:preset|font-family|inter-tight",
+					"fontSize": "0.9375rem",
+					"fontWeight": "500",
+					"letterSpacing": "-0.005em"
+				},
+				"spacing": {
+					"padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.5rem", "right": "1.5rem" }
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|primary",
+						"text": "var:preset|color|light"
+					}
+				}
+			}
+		}
+	}
+}

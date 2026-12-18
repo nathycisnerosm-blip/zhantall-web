@@ -1,0 +1,391 @@
+/*
+Theme Name: Zhantall
+Theme URI: https://zhantall.com
+Description: Rediseño de Zhantall: imágenes a pantalla completa, menú flotante tipo píldora, tarjetas de vidrio y tipografía grotesca. Tema hijo de Hostinger AI Theme.
+Author: Zhantall
+Template: hostinger-ai-theme
+Version: 1.2.0
+Requires at least: 6.7
+Text Domain: zhantall
+*/
+
+:root {
+	--zh-ink: #1E1611;
+	--zh-night: #17110D;
+	--zh-night-2: #221A14;
+	--zh-bone: #FAF7F2;
+	--zh-sand: #EFE8DE;
+	--zh-caramel: #8A5A2B;
+	--zh-muted: #7A6E64;
+	--zh-radius: 22px;
+	--zh-glass: rgba(255, 255, 255, 0.58);
+	--zh-glass-dark: rgba(30, 22, 17, 0.42);
+	--zh-mono: "DM Mono", ui-monospace, Menlo, monospace;
+	--zh-gutter: clamp(16px, 4vw, 56px);
+}
+
+/* Los estilos globales guardados del tema anterior fuerzan otras fuentes: las reemplazamos. */
+body {
+	font-family: var(--wp--preset--font-family--inter-tight) !important;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.wp-block-heading,
+.wp-block-post-title,
+.wc-block-components-product-name {
+	font-family: var(--wp--preset--font-family--inter-tight) !important;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+}
+.wp-element-button,
+.wp-block-button__link,
+.wc-block-components-button {
+	border-radius: 999px !important;
+	font-family: var(--wp--preset--font-family--inter-tight);
+}
+
+/* ---------- Etiquetas tipo ficha técnica ---------- */
+.zh-label {
+	font-family: var(--zh-mono);
+	font-size: 0.6875rem !important;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	line-height: 1.4;
+}
+
+/* ---------- Menú flotante (píldora de vidrio) ---------- */
+.wp-site-blocks > header:has(.zh-header) {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	margin: 0 !important;
+	height: 0;
+	overflow: visible;
+	pointer-events: none;
+}
+body:not(.home) .wp-site-blocks > header:has(.zh-header) + * { padding-top: 96px !important; margin-top: 0 !important; }
+.admin-bar .wp-site-blocks > header:has(.zh-header) { top: 32px; }
+@media (max-width: 782px) { .admin-bar .wp-site-blocks > header:has(.zh-header) { top: 46px; } }
+.zh-header {
+	padding: 14px var(--zh-gutter) 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+}
+
+.zh-pill {
+	pointer-events: auto;
+	max-width: 860px;
+	margin: 0 auto !important;
+	padding: 6px 6px 6px 22px !important;
+	border-radius: 999px;
+	background: var(--zh-glass);
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	backdrop-filter: blur(18px) saturate(1.4);
+	border: 1px solid rgba(255, 255, 255, 0.55);
+	box-shadow: 0 10px 30px rgba(23, 17, 13, 0.10);
+}
+.zh-logo {
+	font-weight: 600 !important;
+	letter-spacing: 0.2em !important;
+	font-size: 0.9375rem !important;
+	margin: 0 !important;
+	white-space: nowrap;
+}
+.zh-logo a { text-decoration: none; color: var(--zh-ink); }
+.zh-pill .wp-block-navigation {
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+.zh-pill .wp-block-navigation a { text-decoration: none; }
+.zh-pill .wp-block-navigation-item__content { padding: 8px 4px; }
+.zh-pill .wp-block-navigation .current-menu-item > a,
+.zh-pill .wp-block-navigation a:hover { color: var(--zh-caramel); }
+.zh-pill .wp-block-buttons .wp-block-button__link {
+	padding: 0.6rem 1.15rem;
+	font-size: 0.875rem;
+	white-space: nowrap;
+}
+.zh-pill .wc-block-mini-cart__button,
+.zh-pill .wc-block-customer-account a { color: var(--zh-ink); }
+@media (max-width: 781px) {
+	.zh-pill { padding-left: 18px !important; }
+	.zh-pill .zh-pill-cta { display: none; }
+}
+
+/* ---------- Portada ---------- */
+.zh-hero { margin-top: 0 !important; }
+.zh-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(23, 17, 13, 0.05) 30%, rgba(23, 17, 13, 0.62) 100%);
+	pointer-events: none;
+	z-index: 0;
+}
+.zh-hero .wp-block-cover__inner-container { position: relative; z-index: 1; }
+.zh-hero h1 {
+	font-size: clamp(2.6rem, 6.4vw, 5.75rem) !important;
+	letter-spacing: -0.045em !important;
+	line-height: 0.98 !important;
+	text-wrap: balance;
+}
+.zh-chip {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 16px 6px 6px !important;
+	border-radius: 999px;
+	background: var(--zh-glass);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	color: var(--zh-ink) !important;
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-decoration: none !important;
+	margin: 0 auto !important;
+}
+.zh-chip img {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.zh-scroll-hint {
+	position: absolute;
+	right: var(--zh-gutter);
+	bottom: 28px;
+	z-index: 2;
+	color: #fff;
+	margin: 0 !important;
+}
+
+/* ---------- Secciones oscuras ---------- */
+.zh-dark { background: var(--zh-night) !important; color: #fff; }
+.zh-dark a:not(.wp-element-button) { color: #fff; }
+.zh-display {
+	font-size: clamp(2.2rem, 5.2vw, 4.5rem) !important;
+	letter-spacing: -0.04em !important;
+	line-height: 1.02 !important;
+	text-wrap: balance;
+}
+.zh-stat-value {
+	font-size: clamp(2.6rem, 5vw, 4.25rem) !important;
+	letter-spacing: -0.045em !important;
+	line-height: 1 !important;
+	font-weight: 500 !important;
+	margin: 0 !important;
+}
+.zh-stat { border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 18px; }
+.zh-muted-on-dark { color: rgba(255, 255, 255, 0.62) !important; }
+
+/* ---------- Selector de sets ---------- */
+.zh-spot-list { gap: 0 !important; }
+.zh-spot-item {
+	font-size: clamp(2rem, 4.2vw, 3.6rem) !important;
+	letter-spacing: -0.04em !important;
+	line-height: 1.08 !important;
+	margin: 0 !important;
+	transition: color 0.3s ease, opacity 0.3s ease;
+}
+.zh-spot-item a { text-decoration: none; color: inherit !important; }
+.zh-spotlight.is-ready .zh-spot-item { opacity: 0.3; }
+.zh-spotlight.is-ready .zh-spot-item.is-active { opacity: 1; }
+.zh-spot-stage { position: relative; }
+.zh-spot-panel { display: none !important; }
+.zh-spot-panel.is-active,
+.zh-spotlight:not(.is-ready) .zh-spot-panel:first-child { display: flex !important; }
+.zh-spot-panel {
+	border-radius: var(--zh-radius);
+	overflow: hidden;
+	animation: zh-fade 0.45s ease;
+}
+@keyframes zh-fade { from { opacity: 0.2; } to { opacity: 1; } }
+
+/* ---------- Tarjetas de vidrio ---------- */
+.zh-glass {
+	background: var(--zh-glass) !important;
+	-webkit-backdrop-filter: blur(16px) saturate(1.3);
+	backdrop-filter: blur(16px) saturate(1.3);
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 18px;
+	color: var(--zh-ink);
+}
+.zh-glass-dark {
+	background: var(--zh-glass-dark) !important;
+	-webkit-backdrop-filter: blur(16px) saturate(1.2);
+	backdrop-filter: blur(16px) saturate(1.2);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 18px;
+	color: #fff;
+}
+.zh-glass .zh-spec + .zh-spec,
+.zh-glass-dark .zh-spec + .zh-spec { border-top: 1px solid rgba(30, 22, 17, 0.12); padding-top: 10px; }
+.zh-glass-dark .zh-spec + .zh-spec { border-top-color: rgba(255, 255, 255, 0.18); }
+.zh-price {
+	font-size: 2rem !important;
+	letter-spacing: -0.04em !important;
+	font-weight: 500 !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+}
+
+/* ---------- Tarjetas de categoría ---------- */
+.zh-cards {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px !important;
+}
+.zh-card {
+	border-radius: var(--zh-radius);
+	overflow: hidden;
+	margin: 0 !important;
+}
+.zh-card .wp-block-cover__image-background { transition: transform 0.8s ease; }
+.zh-card:hover .wp-block-cover__image-background { transform: scale(1.04); }
+.zh-card a { text-decoration: none !important; }
+@media (max-width: 960px) {
+	.zh-cards {
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: 74%;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding-bottom: 8px;
+		scrollbar-width: none;
+	}
+	.zh-cards::-webkit-scrollbar { display: none; }
+	.zh-card { scroll-snap-align: start; }
+}
+
+/* ---------- Media redondeada ---------- */
+.zh-rounded,
+.zh-rounded img { border-radius: var(--zh-radius); overflow: hidden; }
+.zh-feature { border-radius: var(--zh-radius); overflow: hidden; }
+
+/* ---------- Pasos ---------- */
+.zh-step {
+	border-top: 1px solid rgba(30, 22, 17, 0.14);
+	padding-top: 22px !important;
+	padding-bottom: 22px !important;
+	margin: 0 !important;
+}
+.zh-step:last-child { border-bottom: 1px solid rgba(30, 22, 17, 0.14); }
+.zh-step h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem) !important; margin: 0 !important; }
+
+/* ---------- Productos (WooCommerce) ---------- */
+.zh-products .wc-block-product-template {
+	gap: 28px 16px !important;
+}
+.zh-products .wc-block-product { margin: 0 !important; }
+.zh-products .wc-block-components-product-image img {
+	border-radius: 18px;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+.zh-products .wp-block-post-title {
+	font-size: 1.0625rem !important;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	margin: 12px 0 4px !important;
+}
+.zh-products .wp-block-post-title a { text-decoration: none; }
+.zh-products .wc-block-components-product-price { color: var(--zh-muted); font-size: 0.9375rem; }
+.zh-products .wp-block-button__link,
+.zh-products .wc-block-components-product-button__button {
+	background: var(--zh-ink) !important;
+	color: #fff !important;
+	font-size: 0.875rem !important;
+	padding: 0.55rem 1.1rem !important;
+	min-height: 0 !important;
+}
+.zh-products .wc-block-components-product-button__button:hover { background: var(--zh-caramel) !important; }
+@media (max-width: 960px) {
+	.zh-products .wc-block-product-template { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ---------- Cierre ---------- */
+.zh-giant {
+	font-size: clamp(3.6rem, 13vw, 11rem) !important;
+	letter-spacing: -0.06em !important;
+	line-height: 0.88 !important;
+	font-weight: 500 !important;
+}
+
+/* ---------- Botones ---------- */
+.zh-btn-light .wp-block-button__link {
+	background: #fff !important;
+	color: var(--zh-ink) !important;
+}
+.zh-btn-light .wp-block-button__link:hover { background: var(--zh-sand) !important; }
+.zh-btn-ghost .wp-block-button__link {
+	background: transparent !important;
+	color: inherit !important;
+	border: 1px solid currentColor !important;
+}
+.zh-link-arrow a { text-decoration: none; }
+.zh-link-arrow a::after { content: " →"; }
+
+/* ---------- Pie ---------- */
+.zh-footer a { text-decoration: none; }
+.zh-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.zh-footer .wp-block-social-links { gap: 14px; }
+.zh-footer .hostinger-reach-block-subscription-form input[type="email"] {
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	background: rgba(255, 255, 255, 0.06);
+	color: #fff;
+	padding: 0.75rem 1.1rem;
+}
+.zh-footer .hostinger-reach-block-subscription-form button {
+	border-radius: 999px !important;
+	background: #fff !important;
+	color: var(--zh-ink) !important;
+	border: 0 !important;
+}
+.zh-footer .hostinger-reach-block-subscription-form label { color: rgba(255, 255, 255, 0.62); }
+.wp-site-blocks > footer { margin-top: 0 !important; }
+
+/* ---------- Aparición al hacer scroll ---------- */
+.zh-js .zh-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.zh-js .zh-reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Ajustes globales para las demás páginas ---------- */
+.wp-block-button__link { transition: background-color 0.25s ease, color 0.25s ease; }
+.hostinger-ai-card { border-radius: var(--zh-radius) !important; }
+.wp-block-image.is-style-rounded img,
+.wp-block-image img { border-radius: 14px; }
+.zh-hero img, .zh-card img, .zh-spot-panel img, .zh-chip img { border-radius: 0; }
+.zh-chip img { border-radius: 50%; }
+
+/* ---------- Ajustes finos ---------- */
+body .wp-block-button .wp-block-button__link,
+body .wp-block-button .wp-element-button,
+body .wp-block-button__link.wp-element-button {
+	border-radius: 999px !important;
+}
+.zh-footer a[href^="mailto:"],
+.zh-footer a[href^="tel:"] { white-space: nowrap; }
+.zh-products .wc-block-product { text-align: left !important; }
+.zh-products .wp-block-woocommerce-product-button { justify-content: flex-start !important; text-align: left !important; }
+/* El tema padre fija el radio de los botones con esta variable. */
+.wp-block-button__link,
+.wp-element-button { --wp--custom--border-radius: 999px; }
+/* Aviso de carrito vacío en el checkout: que no se salga de la pantalla en el celular. */
+.wc-block-checkout-empty { max-width: 100%; box-sizing: border-box; padding-inline: 16px; overflow-wrap: anywhere; }
+
+/* ---------- Lista "cada caja incluye" ---------- */
+.zh-list-row {
+	gap: 24px !important;
+	align-items: baseline !important;
+	padding: 14px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	margin: 0 !important;
+}
+.zh-list-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.zh-list-row > p { margin: 0 !important; }
+.zh-list-row > .zh-label { min-width: 28px; }
+@media (max-width: 781px) {
+	.zh-tall { min-height: 560px !important; }
+}
